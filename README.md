@@ -5,6 +5,12 @@ A self-hosted, fully offline chat app for local Ollama models. No cloud, no API 
 ![platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
+## Screenshots
+
+![Landing page](./screenshots/landing-page.png)
+![Chat view](./screenshots/chat-view.png)
+![Token usage panel](./screenshots/token-usage.png)
+
 ## Features
 
 - Claude/Gemini-style streaming chat UI, markdown + LaTeX rendering, collapsible thinking panel
