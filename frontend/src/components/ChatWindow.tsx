@@ -7,7 +7,6 @@ import type { Message, Status } from '../types';
 interface Props {
   messages: Message[];
   status: Status;
-  errorMessage?: string | null;
   onSend: (content: string, images?: string[]) => void;
   onStop: () => void;
   disabled?: boolean;
@@ -18,7 +17,6 @@ interface Props {
 export function ChatWindow({
   messages,
   status,
-  errorMessage,
   onSend,
   onStop,
   disabled,
@@ -208,11 +206,12 @@ export function ChatWindow({
               onClick={handleSend}
               disabled={!canSend}
               title="Send message"
-              aria-label="Send message"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14" />
-                <path d="m13 6 6 6-6 6" />
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                <line x1="12" y1="19" x2="12" y2="23" />
+                <line x1="8" y1="23" x2="16" y2="23" />
               </svg>
             </button>
           )}
@@ -254,16 +253,6 @@ export function ChatWindow({
                 ? `Using ${selectedModel} — start typing or attach an image`
                 : 'Select a model below to get started'}
             </p>
-          </div>
-        )}
-
-        {errorMessage && (
-          <div className="error-banner" role="alert">
-            <div className="error-banner-icon">⚠</div>
-            <div>
-              <div className="error-banner-title">Request failed</div>
-              <div className="error-banner-message">{errorMessage}</div>
-            </div>
           </div>
         )}
 

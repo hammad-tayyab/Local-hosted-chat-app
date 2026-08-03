@@ -695,38 +695,6 @@ body {
   padding: 4px 0 12px;
 }
 
-.error-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  margin: 0 0 16px;
-  padding: 12px 14px;
-  border: 1px solid rgba(248, 113, 113, 0.35);
-  border-radius: 12px;
-  background: rgba(248, 113, 113, 0.1);
-  color: var(--text);
-}
-
-.error-banner-icon {
-  flex-shrink: 0;
-  font-size: 16px;
-  line-height: 1;
-  color: #f87171;
-}
-
-.error-banner-title {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 3px;
-  color: #fca5a5;
-}
-
-.error-banner-message {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
 /* ═══════════════════════════════════════════════════════════════
    MESSAGE ROWS & BUBBLES
 ═══════════════════════════════════════════════════════════════ */

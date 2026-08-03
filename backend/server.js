@@ -131,7 +131,6 @@ wss.on('connection', (ws) => {
         }
         const abortController = new AbortController();
         client.abortController = abortController;
-        client.abortReason = null;
 
         const userMsgId = randomUUID();
         const imagesJson = images && images.length ? JSON.stringify(images) : null;
@@ -245,11 +244,10 @@ wss.on('connection', (ws) => {
 
           send(ws, { type: 'status', status: 'idle' });
         } catch (err) {
-          if (err.name === 'AbortError' && client.abortReason === 'stop') {
+          if (err.name === 'AbortError') {
             send(ws, { type: 'status', status: 'idle' });
           } else {
-            const message = err.message || 'The model did not respond in time. It may be overloaded or stuck — try again or check that Ollama is running.';
-            send(ws, { type: 'error', message });
+            send(ws, { type: 'error', message: err.message });
             send(ws, { type: 'status', status: 'idle' });
           }
         } finally {
@@ -261,7 +259,6 @@ wss.on('connection', (ws) => {
       }
 
       case 'stop': {
-        client.abortReason = 'stop';
         if (client.abortController) {
           client.abortController.abort();
           client.abortController = null;

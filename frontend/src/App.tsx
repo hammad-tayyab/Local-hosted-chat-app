@@ -23,7 +23,6 @@ function App() {
   } = useConversations();
 
   const [status, setStatus] = useState<Status>('idle');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [selectedModel, setSelectedModel] = useState<string | null>(null);
   const [streamingMsgId] = useState(() => 'streaming');
   const startTimeRef = useRef<number | null>(null);
@@ -78,15 +77,9 @@ function App() {
     (msg: WsMessage) => {
       switch (msg.type) {
         case 'status':
-          if (msg.status) {
-            setStatus(msg.status);
-            if (msg.status === 'thinking' || msg.status === 'generating') {
-              setErrorMessage(null);
-            }
-          }
+          if (msg.status) setStatus(msg.status);
           break;
         case 'token':
-          setErrorMessage(null);
           setMessages((prev) => {
             const last = prev[prev.length - 1];
             if (last?.id === streamingMsgId) {
@@ -111,7 +104,6 @@ function App() {
           });
           break;
         case 'done':
-          setErrorMessage(null);
           setMessages((prev) => {
             const filtered = prev.filter((m) => m.id !== streamingMsgId);
             const duration =
@@ -137,10 +129,7 @@ function App() {
           break;
         case 'error':
           console.error('WS error:', msg.message);
-          setErrorMessage(msg.message || 'The request failed. Please try again.');
           setStatus('idle');
-          setMessages((prev) => prev.filter((m) => m.id !== streamingMsgId));
-          startTimeRef.current = null;
           break;
       }
     },
@@ -183,8 +172,6 @@ function App() {
       const conv = await createConversation(selectedModel);
       convId = conv.id;
     }
-
-    setErrorMessage(null);
 
     const userMsg: Message = {
       id: crypto.randomUUID(),
@@ -254,7 +241,6 @@ function App() {
         <ChatWindow
           messages={messages}
           status={status}
-          errorMessage={errorMessage}
           onSend={handleSend}
           onStop={handleStop}
           disabled={!selectedModel}
